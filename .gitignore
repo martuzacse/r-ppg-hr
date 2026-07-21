@@ -1,0 +1,89 @@
+# ============================================================
+# r-ppg-hr — reproducibility repo .gitignore
+# ============================================================
+
+# ----- Preprocessed data & caches (built locally, TBs) -----
+preprocessed/
+PreprocessedData/
+data/
+
+# ----- Training outputs / run artifacts -----
+runs/
+logs/
+checkpoints/
+*.pickle
+*.pkl
+*.onnx
+*.h5
+
+# ----- Model checkpoints (produced by training) -----
+# Ignore .pth/.pt in general, but KEEP the vendored face-detector weights
+# that are required to run the 3-ROI preprocessing pipeline.
+*.pth
+*.pt
+!dataset/data_loader/face_detector/ckpts/Y5sF_WFRGB.pth
+*.caffemodel
+!dataset/data_loader/face_detector/dnn_models/res10_300x300_ssd_iter_140000.caffemodel
+
+# ----- Raw media / arrays -----
+*.npy
+*.npz
+*.avi
+*.mov
+*.MOV
+*.mp4
+*.mkv
+*.webm
+*.xlsx
+*.xls
+
+# ----- SLURM / job logs -----
+*.out
+*.err
+slurm-*.log
+*.log
+
+# ----- Python tooling -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+
+# ----- Virtual environments -----
+.venv/
+venv/
+env/
+ENV/
+
+# ----- Editors / IDE / AI assistants -----
+.idea/
+.vscode/
+.cursor/
+.cursorignore
+.geminiignore
+.claude/
+.anthropic/
+*.swp
+*.swo
+*~
+
+# ----- OS artifacts -----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- Secrets -----
+.env
+.env.local
+.env.*.local
+
+# ----- Third-party copyrighted PDFs (do not redistribute) -----
+Liu_EfficientPhys_*.pdf

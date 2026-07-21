@@ -1,0 +1,137 @@
+# =============================================================================
+# UBFC-rPPG reproducibility config (public data, single GPU or CPU).
+#
+# This is the self-contained reviewer path: it trains and tests the 3-ROI
+# privacy-preserving pipeline on the PUBLIC UBFC-rPPG dataset ALONE. It needs
+# no YOLO5Face weight (uses OpenCV's bundled Haar-cascade face detector via
+# BACKEND: 'HC'), no African/BG data, and no SLURM.
+#
+# BEFORE RUNNING:
+#   1. Download UBFC-rPPG (subject*/vid.avi + ground_truth.txt).
+#   2. Set DATA_PATH below (all three splits) to that folder.
+#   3. Run from the repo root:
+#        python main.py --config_file configs/UBFC_REPRO.yaml
+#
+# Subject-disjoint split: train 0-70%, valid 70-80%, test 80-100% of subjects.
+# First run preprocesses and caches clips under ./preprocessed/UBFC_repro;
+# to re-run without re-preprocessing, set DO_PREPROCESS: False in all splits.
+# For CPU-only machines set DEVICE: cpu (slow but functional).
+# =============================================================================
+BASE: ['']
+TOOLBOX_MODE: "train_and_test"
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 30
+  LR: 9e-3
+  MODEL_FILE_NAME: UBFC_repro_efficientphys
+  PLOT_LOSSES_AND_LR: True
+  DATA:
+    FS: 30
+    DATASET: UBFC-rPPG
+    DO_PREPROCESS: True
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "./data/UBFC-rPPG"          # <-- EDIT: path to your UBFC-rPPG download
+    CACHED_PATH: "./preprocessed/UBFC_repro"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 0.7
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      USE_PSUEDO_PPG_LABEL: False
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        ROI_MODE: stack_three
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+VALID:
+  DATA:
+    FS: 30
+    DATASET: UBFC-rPPG
+    DO_PREPROCESS: True
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "./data/UBFC-rPPG"          # <-- EDIT
+    CACHED_PATH: "./preprocessed/UBFC_repro"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.7
+    END: 0.8
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        ROI_MODE: stack_three
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+TEST:
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR']
+  USE_LAST_EPOCH: True
+  DATA:
+    FS: 30
+    DATASET: UBFC-rPPG
+    DO_PREPROCESS: True
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "./data/UBFC-rPPG"          # <-- EDIT
+    CACHED_PATH: "./preprocessed/UBFC_repro"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.8
+    END: 1.0
+    PREPROCESS:
+      DATA_TYPE: ['Standardized']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        ROI_MODE: stack_three
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+DEVICE: cuda:0
+NUM_OF_GPU_TRAIN: 1
+LOG:
+  PATH: ./runs/exp_ubfc_repro
+MODEL:
+  DROP_RATE: 0.2
+  NAME: EfficientPhys
+  EFFICIENTPHYS:
+    FRAME_DEPTH: 10
+    IN_CHANNELS: 9
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: "FFT"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: ""

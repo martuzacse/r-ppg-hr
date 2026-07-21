@@ -1,0 +1,50 @@
+# ============================================================
+# unsupervised_methods/ — .gitignore
+# ============================================================
+
+# ----- Python cache & artifacts -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+
+# ----- Model artifacts -----
+*.pkl
+*.pickle
+*.joblib
+*.npz
+*.npy
+
+# ----- Environment -----
+.venv/
+venv/
+env/
+ENV/
+
+# ----- Testing & coverage -----
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ----- IDE / Editor / AI Coding Assistants -----
+.idea/
+.vscode/
+.cursor/
+.cursorignore
+.cline/
+.codeium/
+*.swp
+*.swo
+*~
+# ----- Claude Code / Anthropic -----
+.anthropic/
+.claude/
+# ----- Copilot / Codex -----
+.copilot/
+.codex/

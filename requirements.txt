@@ -1,0 +1,16 @@
+torch
+torchvision
+numpy
+scipy
+pandas
+opencv-python
+imageio
+imageio-ffmpeg
+scikit-image
+PyYAML
+yacs
+scikit-learn
+matplotlib
+tqdm
+tensorboardX
+h5py

@@ -1,0 +1,122 @@
+# UBFC-rPPG preprocessing: YOLO5Face landmark-based skin-only 3-ROI stack.
+# Forehead + both cheeks placed via eyes/nose/mouth landmarks (9 channels).
+BASE: ['']
+TOOLBOX_MODE: "train_and_test"
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 30
+  LR: 5e-3
+  MODEL_FILE_NAME: UBFC_Y5F_3ROI_LM_preprocess
+  DATA:
+    FS: 30
+    DATASET: UBFC-rPPG
+    DO_PREPROCESS: True
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${DATA_ROOT}/UBFC_DATASET_2"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/UBFC_Y5F_3ROI_LM/UBFC-rPPG_SizeW72_SizeH72_ClipLength180_DataTypeStandardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_BackendY5F_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_RoiModestack_three_landmarks"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 1.0
+    FILE_LIST_PATH: "${REPO_ROOT}/preprocessed/UBFC_Y5F_3ROI_LM/DataFileLists"
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      USE_PSUEDO_PPG_LABEL: False
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'Y5F'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        ROI_MODE: stack_three_landmarks
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+VALID:
+  DATA:
+    FS: 30
+    DATASET: UBFC-rPPG
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${DATA_ROOT}/UBFC_DATASET_2"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/UBFC_Y5F_3ROI_LM/UBFC-rPPG_SizeW72_SizeH72_ClipLength180_DataTypeStandardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_BackendY5F_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_RoiModestack_three_landmarks"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 1.0
+    FILE_LIST_PATH: "${REPO_ROOT}/preprocessed/UBFC_Y5F_3ROI_LM/DataFileLists"
+    PREPROCESS:
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'Y5F'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        ROI_MODE: stack_three_landmarks
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+TEST:
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR', 'R2']
+  USE_LAST_EPOCH: False
+  DATA:
+    FS: 30
+    DATASET: UBFC-rPPG
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${DATA_ROOT}/UBFC_DATASET_2"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/UBFC_Y5F_3ROI_LM/UBFC-rPPG_SizeW72_SizeH72_ClipLength180_DataTypeStandardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_BackendY5F_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_RoiModestack_three_landmarks"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 1.0
+    FILE_LIST_PATH: "${REPO_ROOT}/preprocessed/UBFC_Y5F_3ROI_LM/DataFileLists"
+    PREPROCESS:
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'Y5F'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        ROI_MODE: stack_three_landmarks
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+DEVICE: cuda:0
+NUM_OF_GPU_TRAIN: 1
+LOG:
+  PATH: ${REPO_ROOT}/runs/exp_ubfc_y5f_3roi_lm_preprocess
+MODEL:
+  DROP_RATE: 0.2
+  NAME: EfficientPhys
+  EFFICIENTPHYS:
+    FRAME_DEPTH: 10
+    IN_CHANNELS: 9
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: "FFT"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: ""

@@ -1,0 +1,128 @@
+# African MOV BP_DIA — participant 70/15/15 split.
+BASE: ['']
+TOOLBOX_MODE: "train_and_test"
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 30
+  LR: 9e-3
+  MODEL_FILE_NAME: African_MOV_bp_dia_efficientphys
+  PLOT_LOSSES_AND_LR: True
+  DATA:
+    FS: 30
+    DATASET: African-MOV
+    DO_PREPROCESS: True
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${DATA_ROOT}/African_Dataset"
+    MANIFEST_PATH: "${REPO_ROOT}/preprocessed/African_MOV/manifest_all_bp.csv"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/African_MOV_BP_dia"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 0.7
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: Raw
+      VITAL_LABEL: bp_diastolic
+      BP_AGGREGATION: mean_before_after
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      USE_PSUEDO_PPG_LABEL: False
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+VALID:
+  DATA:
+    FS: 30
+    DATASET: African-MOV
+    DO_PREPROCESS: True
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${DATA_ROOT}/African_Dataset"
+    MANIFEST_PATH: "${REPO_ROOT}/preprocessed/African_MOV/manifest_all_bp.csv"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/African_MOV_BP_dia"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.7
+    END: 0.85
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: Raw
+      VITAL_LABEL: bp_diastolic
+      BP_AGGREGATION: mean_before_after
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      USE_PSUEDO_PPG_LABEL: False
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+TEST:
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR', 'BA']
+  USE_LAST_EPOCH: False
+  DATA:
+    FS: 30
+    DATASET: African-MOV
+    DO_PREPROCESS: True
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${DATA_ROOT}/African_Dataset"
+    MANIFEST_PATH: "${REPO_ROOT}/preprocessed/African_MOV/manifest_all_bp.csv"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/African_MOV_BP_dia"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.85
+    END: 1.0
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: Raw
+      VITAL_LABEL: bp_diastolic
+      BP_AGGREGATION: mean_before_after
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      USE_PSUEDO_PPG_LABEL: False
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+DEVICE: cuda:0
+NUM_OF_GPU_TRAIN: 1
+LOG:
+  PATH: ${REPO_ROOT}/runs/exp_african_mov_bp_dia
+MODEL:
+  DROP_RATE: 0.2
+  NAME: EfficientPhys
+  EFFICIENTPHYS:
+    FRAME_DEPTH: 10
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: "FFT"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: ""

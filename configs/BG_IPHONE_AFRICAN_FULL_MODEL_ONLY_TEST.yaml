@@ -1,0 +1,90 @@
+# Cross-dataset test: African MOV full EfficientPhys (epoch 22) on BG iPhone 16 Pro Max dataset.
+BASE: ['']
+TOOLBOX_MODE: "only_test"
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 1
+  LR: 9e-3
+  MODEL_FILE_NAME: African_MOV_full_efficientphys
+  PLOT_LOSSES_AND_LR: False
+  DATA:
+    FS: 30
+    DATASET: BG-iPhone
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${DATA_ROOT}/BG_Project/data/Raw_Data"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/BG_iPhone"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 1.0
+    MANIFEST_PATH: "${REPO_ROOT}/preprocessed/BG_iPhone/manifest_all.csv"
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      USE_PSUEDO_PPG_LABEL: True
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+TEST:
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR', 'R2']
+  USE_LAST_EPOCH: True
+  DATA:
+    FS: 30
+    DATASET: BG-iPhone
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${DATA_ROOT}/BG_Project/data/Raw_Data"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/BG_iPhone"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 1.0
+    MANIFEST_PATH: "${REPO_ROOT}/preprocessed/BG_iPhone/manifest_all.csv"
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      USE_PSUEDO_PPG_LABEL: True
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+DEVICE: cuda:0
+NUM_OF_GPU_TRAIN: 1
+LOG:
+  PATH: ${REPO_ROOT}/runs/exp_bg_iphone_african_cross
+MODEL:
+  DROP_RATE: 0.2
+  NAME: EfficientPhys
+  EFFICIENTPHYS:
+    FRAME_DEPTH: 10
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: "FFT"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: "${REPO_ROOT}/runs/exp_african_mov_full/African-MOV_SizeW72_SizeH72_ClipLength180_DataTypeStandardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_BackendHC_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse/PreTrainedModels/African_MOV_full_efficientphys_Epoch22.pth"

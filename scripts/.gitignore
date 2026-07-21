@@ -1,0 +1,49 @@
+# ============================================================
+# scripts/ — .gitignore
+# ============================================================
+
+# ----- Python cache & artifacts -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ----- Environment -----
+.venv/
+venv/
+env/
+ENV/
+
+# ----- Output files from scripts -----
+*.out
+*.err
+*.log
+slurm-*.log
+
+# ----- Generated data -----
+output/
+results/
+temp/
+tmp/
+
+# ----- IDE / Editor / AI Coding Assistants -----
+.idea/
+.vscode/
+.cursor/
+.cursorignore
+.cline/
+.codeium/
+*.swp
+*.swo
+*~
+# ----- Claude Code / Anthropic -----
+.anthropic/
+.claude/
+# ----- Copilot / Codex -----
+.copilot/
+.codex/
+
+# ----- OS artifacts -----
+.DS_Store
+Thumbs.db

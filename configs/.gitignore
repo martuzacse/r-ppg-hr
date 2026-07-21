@@ -1,0 +1,40 @@
+# ============================================================
+# configs/ — .gitignore
+# ============================================================
+
+# ----- Python cache -----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ----- Local/sensitive config overrides (if any) -----
+*.local.yaml
+*.local.yml
+*.local.json
+local_*.yaml
+local_*.yml
+local_*.json
+
+# ----- IDE / Editor / AI Coding Assistants -----
+.idea/
+.vscode/
+.cursor/
+.cursorignore
+.cline/
+.codeium/
+*.swp
+*.swo
+*~
+# ----- Claude Code / Anthropic -----
+.anthropic/
+.claude/
+# ----- Copilot / Codex -----
+.copilot/
+.codex/
+
+# ----- OS artifacts -----
+.DS_Store
+Thumbs.db
+
+# NOTE: Most config files should be committed to version control
+# Only add patterns above if they represent generated or local-only configs

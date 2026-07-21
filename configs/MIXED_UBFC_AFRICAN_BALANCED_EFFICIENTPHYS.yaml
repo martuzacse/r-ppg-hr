@@ -1,0 +1,122 @@
+# Balanced mixed train: equal UBFC / African participant counts per split (African undersampled).
+BASE: ['']
+TOOLBOX_MODE: "train_and_test"
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 30
+  LR: 9e-3
+  MODEL_FILE_NAME: Mixed_UBFC_African_balanced_efficientphys
+  PLOT_LOSSES_AND_LR: True
+  DATA:
+    FS: 30
+    DATASET: Mixed-UBFC-African
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${REPO_ROOT}"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/Mixed_UBFC_African"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 1.0
+    FILE_LIST_PATH: "${REPO_ROOT}/preprocessed/Mixed_UBFC_African/DataFileLists_balanced/mixed_train_balanced.csv"
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      USE_PSUEDO_PPG_LABEL: False
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+VALID:
+  DATA:
+    FS: 30
+    DATASET: Mixed-UBFC-African
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${REPO_ROOT}"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/Mixed_UBFC_African"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 1.0
+    FILE_LIST_PATH: "${REPO_ROOT}/preprocessed/Mixed_UBFC_African/DataFileLists_balanced/mixed_valid_balanced.csv"
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      USE_PSUEDO_PPG_LABEL: False
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+TEST:
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR', 'R2', 'BA']
+  USE_LAST_EPOCH: False
+  DATA:
+    FS: 30
+    DATASET: Mixed-UBFC-African
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "${REPO_ROOT}"
+    CACHED_PATH: "${REPO_ROOT}/preprocessed/Mixed_UBFC_African"
+    EXP_DATA_NAME: ""
+    BEGIN: 0.0
+    END: 1.0
+    FILE_LIST_PATH: "${REPO_ROOT}/preprocessed/Mixed_UBFC_African/DataFileLists_balanced/mixed_test_balanced.csv"
+    PREPROCESS:
+      TARGET_VIDEO_FPS: 30
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 180
+      USE_PSUEDO_PPG_LABEL: False
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 72
+        W: 72
+DEVICE: cuda:0
+NUM_OF_GPU_TRAIN: 4
+LOG:
+  PATH: ${REPO_ROOT}/runs/exp_mixed_ubfc_african_balanced
+MODEL:
+  DROP_RATE: 0.2
+  NAME: EfficientPhys
+  EFFICIENTPHYS:
+    FRAME_DEPTH: 10
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: "FFT"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: ""

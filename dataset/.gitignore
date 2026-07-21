@@ -1,0 +1,39 @@
+# ============================================================
+# dataset/ — .gitignore
+# ============================================================
+
+# ----- Data files (managed separately or via data/ path) -----
+# See root .gitignore for large data exclusions
+# This directory typically contains dataset metadata/schema only
+
+# ----- Python cache -----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ----- Temporary files -----
+temp/
+tmp/
+*.tmp
+*.bak
+
+# ----- IDE / Editor / AI Coding Assistants -----
+.idea/
+.vscode/
+.cursor/
+.cursorignore
+.cline/
+.codeium/
+*.swp
+*.swo
+*~
+# ----- Claude Code / Anthropic -----
+.anthropic/
+.claude/
+# ----- Copilot / Codex -----
+.copilot/
+.codex/
+
+# ----- OS artifacts -----
+.DS_Store
+Thumbs.db

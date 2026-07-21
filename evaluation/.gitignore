@@ -1,0 +1,53 @@
+# ============================================================
+# evaluation/ — .gitignore
+# ============================================================
+
+# ----- Python cache & artifacts -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ----- Evaluation outputs -----
+results/
+output/
+*.json
+*.csv
+*.tsv
+
+# ----- Plots & figures (generated) -----
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.eps
+*.svg
+
+# ----- Environment -----
+.venv/
+venv/
+env/
+ENV/
+
+# ----- IDE / Editor / AI Coding Assistants -----
+.idea/
+.vscode/
+.cursor/
+.cursorignore
+.cline/
+.codeium/
+*.swp
+*.swo
+*~
+# ----- Claude Code / Anthropic -----
+.anthropic/
+.claude/
+# ----- Copilot / Codex -----
+.copilot/
+.codex/
+
+# ----- Logs -----
+*.log
+*.out
+*.err
