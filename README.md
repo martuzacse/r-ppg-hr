@@ -11,10 +11,6 @@ The 3-ROI input is **backbone-agnostic** — the same pipeline drives four gener
 cross-dataset evaluation on an external smartphone set, an ITA/Fitzpatrick skin-tone
 breakdown, and a post-training quantization sweep for edge deployment.
 
-Core training code is vendored in this repo (adapted from the
-[rPPG-Toolbox](https://github.com/ubicomplab/rPPG-Toolbox)); no separate toolbox
-install is required.
-
 > **This repository contains code only.** It ships the preprocessing pipeline, model
 > definitions, configs, and scripts needed to regenerate every reported result. It
 > intentionally contains no paper text and no precomputed result tables or figures.
